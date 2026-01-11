@@ -1,0 +1,308 @@
+// AgentLoops - Prisma Schema
+// Multi-tenant autonomous agent development platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Authentication & Users
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  image         String?
+  passwordHash  String?   // For credentials auth
+  emailVerified DateTime?
+  role          UserRole  @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
+  memberships   Membership[]
+  projectMembers ProjectMember[]
+  stories       Story[]         @relation("AssignedStories")
+  progressEntries ProgressEntry[]
+  auditLogs     AuditLog[]
+
+  @@map("users")
+}
+
+enum UserRole {
+  APP_ADMIN
+  USER
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ============================================
+// Organizations & Memberships
+// ============================================
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  memberships   Membership[]
+  projects      Project[]
+  subscription  Subscription?
+  usageRecords  UsageRecord[]
+  auditLogs     AuditLog[]
+
+  @@map("organizations")
+}
+
+model Membership {
+  id             String         @id @default(cuid())
+  userId         String
+  organizationId String
+  role           MembershipRole @default(MEMBER)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@map("memberships")
+}
+
+enum MembershipRole {
+  MANAGER
+  MEMBER
+}
+
+// ============================================
+// Projects & Stories
+// ============================================
+
+model Project {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  description    String?
+  template       String?  // Template used to create project
+  containerPath  String?  // Docker container path
+  gitUrl         String?  // Optional GitHub repo URL
+  status         ProjectStatus @default(ACTIVE)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  members        ProjectMember[]
+  stories        Story[]
+  progressEntries ProgressEntry[]
+  usageRecords   UsageRecord[]
+
+  @@map("projects")
+}
+
+enum ProjectStatus {
+  ACTIVE
+  ARCHIVED
+  COMPLETED
+}
+
+model ProjectMember {
+  id        String            @id @default(cuid())
+  userId    String
+  projectId String
+  role      ProjectMemberRole @default(COLLABORATOR)
+  createdAt DateTime          @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, projectId])
+  @@map("project_members")
+}
+
+enum ProjectMemberRole {
+  OWNER
+  COLLABORATOR
+}
+
+model Story {
+  id                 String      @id @default(cuid())
+  projectId          String
+  title              String
+  description        String      @db.Text
+  acceptanceCriteria String[]    // Array of criteria
+  priority           Int         @default(0)
+  status             StoryStatus @default(PENDING)
+  implementation     String?     @db.Text // Claude's plan
+  commits            String[]    // Git SHA references
+  assignedToId       String?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  // Relations
+  project         Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignedTo      User?           @relation("AssignedStories", fields: [assignedToId], references: [id])
+  progressEntries ProgressEntry[]
+  usageRecords    UsageRecord[]
+
+  @@map("stories")
+}
+
+enum StoryStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+// ============================================
+// Progress & Learning
+// ============================================
+
+model ProgressEntry {
+  id        String            @id @default(cuid())
+  projectId String
+  storyId   String?
+  userId    String
+  type      ProgressEntryType
+  content   String            @db.Text
+  createdAt DateTime          @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  story   Story?  @relation(fields: [storyId], references: [id], onDelete: SetNull)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("progress_entries")
+}
+
+enum ProgressEntryType {
+  LEARNING
+  DECISION
+  ERROR
+  CHECKPOINT
+}
+
+// ============================================
+// Billing & Usage
+// ============================================
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  organizationId       String             @unique
+  stripeCustomerId     String             @unique
+  stripeSubscriptionId String?            @unique
+  plan                 SubscriptionPlan   @default(FREE)
+  status               SubscriptionStatus @default(ACTIVE)
+  currentPeriodEnd     DateTime?
+  includedTokens       Int                @default(50000)  // Monthly token allowance
+  usedTokens           Int                @default(0)      // Tokens used this period
+  spendingLimit        Int?               // Optional spending cap
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+enum SubscriptionPlan {
+  FREE
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  TRIALING
+}
+
+model UsageRecord {
+  id             String   @id @default(cuid())
+  organizationId String
+  projectId      String
+  storyId        String?
+  inputTokens    Int
+  outputTokens   Int
+  model          String   @default("claude-sonnet-4-20250514")
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  story        Story?       @relation(fields: [storyId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@map("usage_records")
+}
+
+// ============================================
+// Audit Log
+// ============================================
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  action         String   // e.g., "user.invited", "project.created", "story.completed"
+  resource       String   // e.g., "user:123", "project:456"
+  metadata       Json?    // Additional context
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+  @@map("audit_logs")
+}
