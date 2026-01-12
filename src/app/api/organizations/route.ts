@@ -9,6 +9,80 @@ const createSchema = z.object({
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
 });
 
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // Get user to check if app admin
+    const user = await db.user.findUnique({
+      where: { id: session.user.id },
+    });
+
+    let organizations;
+
+    if (user?.role === "APP_ADMIN") {
+      // App admins see all organizations
+      organizations = await db.organization.findMany({
+        include: {
+          _count: {
+            select: {
+              projects: true,
+              memberships: true,
+            },
+          },
+          memberships: {
+            where: { userId: session.user.id },
+            select: { role: true },
+          },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+    } else {
+      // Regular users only see organizations they're members of
+      organizations = await db.organization.findMany({
+        where: {
+          memberships: {
+            some: { userId: session.user.id },
+          },
+        },
+        include: {
+          _count: {
+            select: {
+              projects: true,
+              memberships: true,
+            },
+          },
+          memberships: {
+            where: { userId: session.user.id },
+            select: { role: true },
+          },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+    }
+
+    // Transform to include role at top level
+    const result = organizations.map((org) => ({
+      id: org.id,
+      name: org.name,
+      slug: org.slug,
+      role: org.memberships[0]?.role || "VIEWER",
+      _count: org._count,
+    }));
+
+    return NextResponse.json(result);
+  } catch (error) {
+    console.error("Get organizations error:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const session = await getServerSession(authOptions);
