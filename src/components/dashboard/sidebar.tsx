@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Logo } from "@/components/ui/logo";
 import {
   LayoutDashboard,
   Building2,
@@ -15,7 +16,6 @@ import {
   Shield,
   Users,
   Menu,
-  X,
 } from "lucide-react";
 
 const navigation = [
@@ -37,11 +37,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <>
-      <div className="flex items-center flex-shrink-0 px-4">
+      <div className="flex items-center flex-shrink-0 px-4 py-2">
         <Link href="/dashboard" className="flex items-center" onClick={onNavigate}>
-          <span className="text-xl font-bold text-gray-900 dark:text-white">
-            Agent Loop
-          </span>
+          <Logo size="md" animated={true} />
         </Link>
       </div>
       <div className="mt-8 flex-grow flex flex-col">
@@ -54,18 +52,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 href={item.href}
                 onClick={onNavigate}
                 className={cn(
+                  "group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200",
                   isActive
-                    ? "bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white"
-                    : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white",
-                  "group flex items-center px-3 py-2 text-sm font-medium rounded-md"
+                    ? "bg-[#00fff2]/10 text-[#00fff2] border border-[#00fff2]/30"
+                    : "text-gray-400 hover:bg-white/5 hover:text-white border border-transparent"
                 )}
               >
                 <item.icon
                   className={cn(
+                    "mr-3 flex-shrink-0 h-5 w-5 transition-colors",
                     isActive
-                      ? "text-gray-500 dark:text-gray-300"
-                      : "text-gray-400 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300",
-                    "mr-3 flex-shrink-0 h-5 w-5"
+                      ? "text-[#00fff2]"
+                      : "text-gray-500 group-hover:text-[#00fff2]"
                   )}
                 />
                 {item.name}
@@ -75,9 +73,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
           {isAdmin && (
             <>
-              <div className="pt-4 pb-2">
-                <p className="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+              <div className="pt-6 pb-2">
+                <p className="px-3 text-xs font-semibold text-[#ff00ea] uppercase tracking-wider flex items-center gap-2">
+                  <span className="h-px flex-1 bg-gradient-to-r from-[#ff00ea]/50 to-transparent" />
                   Admin
+                  <span className="h-px flex-1 bg-gradient-to-l from-[#ff00ea]/50 to-transparent" />
                 </p>
               </div>
               {adminNavigation.map((item) => {
@@ -88,18 +88,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     href={item.href}
                     onClick={onNavigate}
                     className={cn(
+                      "group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200",
                       isActive
-                        ? "bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white"
-                        : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white",
-                      "group flex items-center px-3 py-2 text-sm font-medium rounded-md"
+                        ? "bg-[#ff00ea]/10 text-[#ff00ea] border border-[#ff00ea]/30"
+                        : "text-gray-400 hover:bg-white/5 hover:text-white border border-transparent"
                     )}
                   >
                     <item.icon
                       className={cn(
+                        "mr-3 flex-shrink-0 h-5 w-5 transition-colors",
                         isActive
-                          ? "text-gray-500 dark:text-gray-300"
-                          : "text-gray-400 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300",
-                        "mr-3 flex-shrink-0 h-5 w-5"
+                          ? "text-[#ff00ea]"
+                          : "text-gray-500 group-hover:text-[#ff00ea]"
                       )}
                     />
                     {item.name}
@@ -110,20 +110,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           )}
         </nav>
       </div>
-      <div className="flex-shrink-0 flex border-t border-gray-200 dark:border-gray-700 p-4">
+      <div className="flex-shrink-0 border-t border-[#222] p-4">
         <Link
           href="/profile"
           onClick={onNavigate}
-          className="flex-shrink-0 w-full group block"
+          className="flex items-center px-3 py-2.5 text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-200 group"
         >
-          <div className="flex items-center">
-            <Settings className="h-5 w-5 text-gray-400" />
-            <div className="ml-3">
-              <p className="text-sm font-medium text-gray-700 dark:text-gray-200 group-hover:text-gray-900 dark:group-hover:text-white">
-                Settings
-              </p>
-            </div>
-          </div>
+          <Settings className="h-5 w-5 mr-3 text-gray-500 group-hover:text-[#00fff2] transition-colors" />
+          Settings
         </Link>
       </div>
     </>
@@ -147,8 +141,8 @@ export function MobileSidebar() {
           <span className="sr-only">Open menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-64 p-0">
-        <div className="flex flex-col h-full pt-5 bg-white dark:bg-gray-800 overflow-y-auto">
+      <SheetContent side="left" className="w-64 p-0 bg-[#050505] border-r border-[#222]">
+        <div className="flex flex-col h-full pt-5 overflow-y-auto">
           <SidebarContent onNavigate={() => setOpen(false)} />
         </div>
       </SheetContent>
@@ -159,7 +153,7 @@ export function MobileSidebar() {
 export function Sidebar() {
   return (
     <div className="hidden md:flex md:w-64 md:flex-col">
-      <div className="flex flex-col flex-grow pt-5 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 overflow-y-auto">
+      <div className="flex flex-col flex-grow pt-5 bg-[#050505] border-r border-[#222] overflow-y-auto">
         <SidebarContent />
       </div>
     </div>
