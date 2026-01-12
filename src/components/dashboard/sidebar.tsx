@@ -74,10 +74,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           {isAdmin && (
             <>
               <div className="pt-6 pb-2">
-                <p className="px-3 text-xs font-semibold text-[#ff00ea] uppercase tracking-wider flex items-center gap-2">
-                  <span className="h-px flex-1 bg-gradient-to-r from-[#ff00ea]/50 to-transparent" />
+                <p className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-2">
+                  <span className="h-px flex-1 bg-gradient-to-r from-gray-600/50 to-transparent" />
                   Admin
-                  <span className="h-px flex-1 bg-gradient-to-l from-[#ff00ea]/50 to-transparent" />
+                  <span className="h-px flex-1 bg-gradient-to-l from-gray-600/50 to-transparent" />
                 </p>
               </div>
               {adminNavigation.map((item) => {
@@ -90,7 +90,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     className={cn(
                       "group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200",
                       isActive
-                        ? "bg-[#ff00ea]/10 text-[#ff00ea] border border-[#ff00ea]/30"
+                        ? "bg-[#00fff2]/10 text-[#00fff2] border border-[#00fff2]/30"
                         : "text-gray-400 hover:bg-white/5 hover:text-white border border-transparent"
                     )}
                   >
@@ -98,8 +98,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       className={cn(
                         "mr-3 flex-shrink-0 h-5 w-5 transition-colors",
                         isActive
-                          ? "text-[#ff00ea]"
-                          : "text-gray-500 group-hover:text-[#ff00ea]"
+                          ? "text-[#00fff2]"
+                          : "text-gray-500 group-hover:text-[#00fff2]"
                       )}
                     />
                     {item.name}

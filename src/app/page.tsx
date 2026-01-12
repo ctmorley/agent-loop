@@ -16,16 +16,16 @@ export default async function HomePage() {
     <div className="min-h-screen flex flex-col bg-black">
       {/* Animated background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00fff2]/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#ff00ea]/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#bf00ff]/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00fff2]/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#00fff2]/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00fff2]/3 rounded-full blur-3xl" />
       </div>
 
       {/* Grid overlay */}
-      <div className="fixed inset-0 bg-[linear-gradient(rgba(0,255,242,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,242,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
+      <div className="fixed inset-0 bg-[linear-gradient(rgba(0,255,242,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,242,0.02)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
 
       {/* Header */}
-      <header className="relative z-10 border-b border-[#222]">
+      <header className="relative z-10 border-b border-gray-800">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/">
             <Logo size="md" />
@@ -55,7 +55,7 @@ export default async function HomePage() {
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
             <span className="text-white">Build Software</span>
             <br />
-            <span className="gradient-text">Autonomously</span>
+            <span className="text-[#00fff2]">Autonomously</span>
           </h1>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
             Transform your requirements into working software with AI-powered
@@ -69,7 +69,7 @@ export default async function HomePage() {
               </Button>
             </Link>
             <Link href="#features">
-              <Button size="lg" variant="outline" className="border-[#222] hover:border-[#00fff2]/50 hover:bg-[#00fff2]/5">
+              <Button size="lg" variant="outline" className="border-gray-700 text-gray-300 hover:border-[#00fff2]/50 hover:text-white hover:bg-[#00fff2]/5">
                 Learn More
               </Button>
             </Link>
@@ -82,18 +82,18 @@ export default async function HomePage() {
               <div className="text-sm text-gray-500">Faster Development</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-[#ff00ea]">0</div>
+              <div className="text-3xl font-bold text-white">0</div>
               <div className="text-sm text-gray-500">Coding Required</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-[#bf00ff]">24/7</div>
+              <div className="text-3xl font-bold text-[#00fff2]">24/7</div>
               <div className="text-sm text-gray-500">AI Availability</div>
             </div>
           </div>
         </section>
 
         {/* Features */}
-        <section id="features" className="py-24 border-t border-[#222]">
+        <section id="features" className="py-24 border-t border-gray-800">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-white">
               How It Works
@@ -103,9 +103,9 @@ export default async function HomePage() {
             </p>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#00fff2]/20 to-transparent rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative bg-[#0a0a0a] border border-[#222] rounded-xl p-8 hover:border-[#00fff2]/50 transition-colors">
-                  <div className="w-14 h-14 bg-[#00fff2]/10 rounded-xl flex items-center justify-center mb-6 border border-[#00fff2]/30">
+                <div className="absolute inset-0 bg-[#00fff2]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative bg-gray-900/50 border border-gray-800 rounded-xl p-8 hover:border-[#00fff2]/30 transition-colors">
+                  <div className="w-14 h-14 bg-[#00fff2]/10 rounded-xl flex items-center justify-center mb-6 border border-[#00fff2]/20">
                     <Code2 className="h-7 w-7 text-[#00fff2]" />
                   </div>
                   <div className="text-[#00fff2] text-sm font-semibold mb-2">Step 1</div>
@@ -119,12 +119,12 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#ff00ea]/20 to-transparent rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative bg-[#0a0a0a] border border-[#222] rounded-xl p-8 hover:border-[#ff00ea]/50 transition-colors">
-                  <div className="w-14 h-14 bg-[#ff00ea]/10 rounded-xl flex items-center justify-center mb-6 border border-[#ff00ea]/30">
-                    <Zap className="h-7 w-7 text-[#ff00ea]" />
+                <div className="absolute inset-0 bg-[#00fff2]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative bg-gray-900/50 border border-gray-800 rounded-xl p-8 hover:border-[#00fff2]/30 transition-colors">
+                  <div className="w-14 h-14 bg-[#00fff2]/10 rounded-xl flex items-center justify-center mb-6 border border-[#00fff2]/20">
+                    <Zap className="h-7 w-7 text-[#00fff2]" />
                   </div>
-                  <div className="text-[#ff00ea] text-sm font-semibold mb-2">Step 2</div>
+                  <div className="text-[#00fff2] text-sm font-semibold mb-2">Step 2</div>
                   <h3 className="text-xl font-semibold mb-3 text-white">
                     AI Implements
                   </h3>
@@ -135,12 +135,12 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#bf00ff]/20 to-transparent rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative bg-[#0a0a0a] border border-[#222] rounded-xl p-8 hover:border-[#bf00ff]/50 transition-colors">
-                  <div className="w-14 h-14 bg-[#bf00ff]/10 rounded-xl flex items-center justify-center mb-6 border border-[#bf00ff]/30">
-                    <Rocket className="h-7 w-7 text-[#bf00ff]" />
+                <div className="absolute inset-0 bg-[#00fff2]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative bg-gray-900/50 border border-gray-800 rounded-xl p-8 hover:border-[#00fff2]/30 transition-colors">
+                  <div className="w-14 h-14 bg-[#00fff2]/10 rounded-xl flex items-center justify-center mb-6 border border-[#00fff2]/20">
+                    <Rocket className="h-7 w-7 text-[#00fff2]" />
                   </div>
-                  <div className="text-[#bf00ff] text-sm font-semibold mb-2">Step 3</div>
+                  <div className="text-[#00fff2] text-sm font-semibold mb-2">Step 3</div>
                   <h3 className="text-xl font-semibold mb-3 text-white">
                     Review & Ship
                   </h3>
@@ -155,14 +155,14 @@ export default async function HomePage() {
         </section>
 
         {/* Pricing Preview */}
-        <section className="py-24 border-t border-[#222]">
+        <section className="py-24 border-t border-gray-800">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Simple Pricing</h2>
             <p className="text-gray-400 mb-12">
               Start free, upgrade as you grow.
             </p>
             <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-8 hover:border-[#333] transition-colors">
+              <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-8 hover:border-gray-700 transition-colors">
                 <h3 className="text-xl font-semibold mb-2 text-white">Free</h3>
                 <p className="text-4xl font-bold mb-6 text-white">$0</p>
                 <ul className="text-sm text-gray-400 space-y-3 text-left">
@@ -178,13 +178,13 @@ export default async function HomePage() {
                 </ul>
               </div>
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#00fff2] to-[#ff00ea] rounded-xl blur opacity-30" />
-                <div className="relative bg-[#0a0a0a] border-2 border-[#00fff2] rounded-xl p-8">
+                <div className="absolute inset-0 bg-[#00fff2]/20 rounded-xl blur opacity-30" />
+                <div className="relative bg-gray-900/50 border-2 border-[#00fff2] rounded-xl p-8">
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-[#00fff2] text-black text-xs font-semibold rounded-full">
                     POPULAR
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-white">Starter</h3>
-                  <p className="text-4xl font-bold mb-6 gradient-text">$29<span className="text-lg text-gray-400">/mo</span></p>
+                  <p className="text-4xl font-bold mb-6 text-[#00fff2]">$29<span className="text-lg text-gray-400">/mo</span></p>
                   <ul className="text-sm text-gray-400 space-y-3 text-left">
                     <li className="flex items-center gap-2">
                       <span className="text-[#00fff2]">+</span> 5 projects
@@ -198,18 +198,18 @@ export default async function HomePage() {
                   </ul>
                 </div>
               </div>
-              <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-8 hover:border-[#333] transition-colors">
+              <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-8 hover:border-gray-700 transition-colors">
                 <h3 className="text-xl font-semibold mb-2 text-white">Pro</h3>
                 <p className="text-4xl font-bold mb-6 text-white">$99<span className="text-lg text-gray-400">/mo</span></p>
                 <ul className="text-sm text-gray-400 space-y-3 text-left">
                   <li className="flex items-center gap-2">
-                    <span className="text-[#ff00ea]">+</span> 25 projects
+                    <span className="text-[#00fff2]">+</span> 25 projects
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#ff00ea]">+</span> 2M tokens/month
+                    <span className="text-[#00fff2]">+</span> 2M tokens/month
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#ff00ea]">+</span> 20 team members
+                    <span className="text-[#00fff2]">+</span> 20 team members
                   </li>
                 </ul>
               </div>
@@ -218,7 +218,7 @@ export default async function HomePage() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 border-t border-[#222]">
+        <section className="py-24 border-t border-gray-800">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
               Ready to Build?
@@ -227,7 +227,7 @@ export default async function HomePage() {
               Join thousands of builders using AI to ship software faster than ever.
             </p>
             <Link href="/register">
-              <Button size="lg" className="bg-gradient-to-r from-[#00fff2] to-[#ff00ea] text-black font-semibold px-8 hover:opacity-90">
+              <Button size="lg" className="bg-[#00fff2] text-black font-semibold px-8 hover:bg-[#00fff2]/90">
                 Get Started for Free
               </Button>
             </Link>
@@ -236,7 +236,7 @@ export default async function HomePage() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-[#222] py-8">
+      <footer className="relative z-10 border-t border-gray-800 py-8">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Logo size="sm" />
           <p className="text-sm text-gray-500">
